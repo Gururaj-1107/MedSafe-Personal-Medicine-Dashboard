@@ -1,0 +1,778 @@
+/* =========================
+   THEME VARIABLES
+========================= */
+:root {
+  --bg-main: linear-gradient(180deg, #020617, #0f172a);
+  --bg-card: rgba(255, 255, 255, 0.12);
+  --bg-glass: rgba(255, 255, 255, 0.15);
+
+  --text-main: #f8fafc;
+  --text-muted: #cbd5f5;
+
+  --green: #22c55e;
+  --yellow: #facc15;
+  --red: #ef4444;
+  --blue: #3b82f6;
+}
+
+/* 🌞 LIGHT MODE */
+:root[data-theme="light"] {
+  --bg-main: linear-gradient(180deg, #f8fafc, #e2e8f0);
+  --bg-card: #ffffff;
+  --bg-glass: rgba(0, 0, 0, 0.05);
+
+  --text-main: #020617;
+  --text-muted: #475569;
+}
+
+/* =========================
+   GLOBAL RESET
+========================= */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Inter", "Segoe UI", sans-serif;
+}
+
+body {
+  background: var(--bg-main);
+  min-height: 100vh;
+  color: var(--text-main);
+  overflow-x: hidden;
+  transition: background 0.3s ease, color 0.3s ease;
+}
+
+/* =========================
+   GLOBAL GRID TEXTURE (ALL PAGES)
+========================= */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background-image: linear-gradient(
+      rgba(255, 255, 255, 0.035) 1px,
+      transparent 1px
+    ),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+  background-size: 26px 26px;
+  opacity: 0.25;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* =========================
+   NAVBAR
+========================= */
+.navbar {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 40px;
+  background: var(--bg-glass);
+  backdrop-filter: blur(14px);
+}
+
+.logo {
+  font-size: 22px;
+  font-weight: 600;
+}
+
+.nav-actions {
+  display: flex;
+  gap: 12px;
+}
+
+.nav-btn {
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  padding: 8px 14px;
+  border-radius: 8px;
+  color: var(--text-main);
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.nav-btn:hover {
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.logout {
+  border-color: var(--red);
+  color: var(--red);
+}
+
+/* =========================
+   DASHBOARD HERO
+========================= */
+.dashboard-hero {
+  position: relative;
+  z-index: 2;
+  padding: 50px 40px 10px;
+  text-align: center;
+  animation: fadeDown 0.8s ease;
+}
+
+.dashboard-hero h1 {
+  font-size: 56px;
+  font-weight: 800;
+  margin-bottom: 6px;
+}
+
+.dashboard-hero p {
+  color: var(--text-muted);
+  font-size: 16px;
+}
+
+/* =========================
+   DASHBOARD CARDS
+========================= */
+.dashboard {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 26px;
+  padding: 40px;
+}
+
+.card {
+  padding: 30px;
+  border-radius: 18px;
+  background: var(--bg-card);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+  animation: fadeUp 0.5s ease;
+  transition: transform 0.25s ease;
+}
+
+.card:hover {
+  transform: translateY(-6px);
+}
+
+.card h3 {
+  font-size: 15px;
+  color: var(--text-muted);
+}
+
+.card p {
+  font-size: 38px;
+  font-weight: 600;
+  margin-top: 10px;
+}
+
+/* =========================
+   ALERT BANNER
+========================= */
+.alert-banner {
+  position: relative;
+  z-index: 2;
+  max-width: 820px;
+  margin: 22px auto 0;
+  padding: 14px 22px;
+  text-align: center;
+  border-radius: 14px;
+  background: rgba(239, 68, 68, 0.22);
+  font-weight: 500;
+}
+
+/* =========================
+   ADD MEDICINE PAGE
+========================= */
+.page {
+  position: relative;
+  z-index: 2;
+  max-width: 480px;
+  margin: 50px auto;
+  padding: 36px;
+  background: var(--bg-card);
+  border-radius: 20px;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+}
+
+.page h2 {
+  text-align: center;
+  margin-bottom: 26px;
+}
+
+.page input {
+  width: 100%;
+  margin-bottom: 20px;
+  padding: 14px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  background: transparent;
+  color: var(--text-main);
+}
+
+.page button {
+  width: 100%;
+  padding: 14px;
+  border-radius: 999px;
+  border: none;
+  background: var(--blue);
+  color: white;
+  cursor: pointer;
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.page button:hover {
+  background: #1d4ed8;
+  transform: translateY(-2px);
+}
+
+/* =========================
+   MY MEDICINES
+========================= */
+.medicine-list {
+  position: relative;
+  z-index: 2;
+  padding: 40px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 26px;
+}
+
+.med-card {
+  background: var(--bg-card);
+  border-radius: 18px;
+  padding: 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-left: 4px solid transparent;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+  transition: transform 0.25s ease;
+}
+
+.med-card:hover {
+  transform: translateY(-4px);
+}
+
+.med-info h4 {
+  font-size: 17px;
+  margin-bottom: 6px;
+}
+
+.med-info p {
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.med-source {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+/* STATUS */
+.safe {
+  border-left-color: var(--green);
+}
+.warning {
+  border-left-color: var(--yellow);
+}
+.expired,
+.danger {
+  border-left-color: var(--red);
+}
+
+.status-badge {
+  font-size: 12px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.3);
+}
+
+/* =========================
+   BUY SECTION (FINAL FIX)
+========================= */
+
+/* More distance between the 3 containers */
+.buy-grid {
+  position: relative;
+  z-index: 2;
+  padding: 60px 40px;
+  margin: 8px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 60px; /* increased spacing between cards */
+}
+
+/* Card container */
+.buy-card {
+  background: var(--bg-card);
+  border-radius: 24px;
+  padding: 22px; /* slightly bigger container */
+  text-align: center;
+  margin: 12px;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+  transition: transform 0.25s ease;
+}
+
+.buy-card:hover {
+  transform: translateY(-6px);
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .buy-grid {
+    grid-template-columns: repeat(auto-fit, minmax(26px, 1fr));
+    gap: 40px;
+  }
+}
+
+/* =========================
+   LOGIN PAGE
+========================= */
+.login-page {
+  position: relative;
+  height: 100vh;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.login-content {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  animation: fadeUp 1s ease;
+}
+
+.login-title {
+  font-size: 78px;
+  font-weight: 800;
+  margin-bottom: 18px;
+  background: linear-gradient(135deg, #60a5fa, #c7d2fe);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.login-subtitle {
+  font-size: 16px;
+  color: var(--text-muted);
+  margin-bottom: 50px;
+}
+
+.login-btn {
+  padding: 16px 40px;
+  border-radius: 999px;
+  margin: 5px;
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  color: white;
+  cursor: pointer;
+  transition: transform 0.25s ease;
+}
+
+.login-btn:hover {
+  transform: translateY(-3px);
+}
+
+/* =========================
+   ANIMATIONS
+========================= */
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeDown {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+/* =========================
+   DASHBOARD CHARTS (REFINED)
+========================= */
+.charts-wrapper {
+  position: relative;
+  z-index: 2;
+  padding: 10px 40px 40px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 28px;
+}
+
+/* Smaller cards */
+.chart-card {
+  background: var(--bg-card);
+  border-radius: 16px;
+  padding: 16px;
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.3);
+  animation: fadeUp 0.5s ease;
+}
+
+/* Limit chart height */
+.small-chart {
+  height: 260px; /* 🔽 reduced size */
+}
+
+/* Center titles */
+.chart-card h3 {
+  text-align: center;
+  margin-bottom: 10px;
+  font-size: 14px;
+  color: var(--text-muted);
+}
+
+/* =========================
+   DELETE BUTTON (MEDICINES)
+========================= */
+.med-actions {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.delete-btn {
+  background: transparent;
+  border: none;
+  font-size: 18px;
+  cursor: pointer;
+  opacity: 0.7;
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.delete-btn:hover {
+  opacity: 1;
+  transform: scale(1.15);
+}
+
+/* =========================
+   BUY PAGE WIDTH FIX
+========================= */
+.buy-page {
+  max-width: 1100px;
+}
+
+/* =========================
+   BUY GRID – 3 PER ROW
+========================= */
+.buy-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 36px;
+  margin-top: 40px;
+  justify-items: center;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .buy-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* =========================
+   BUY CARD
+========================= */
+.buy-card {
+  width: 220px;
+  background: var(--bg-card);
+  border-radius: 20px;
+  padding: 26px 20px;
+  text-align: center;
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.35);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.buy-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.08),
+    0 0 22px rgba(59, 130, 246, 0.35), 0 18px 40px rgba(0, 0, 0, 0.4);
+}
+
+/* Medicine Name */
+.buy-card h4 {
+  font-size: 22px;
+  font-weight: 700;
+  margin-bottom: 20px;
+}
+
+/* Buy Button */
+.buy-btn {
+  padding: 10px 22px;
+  border-radius: 999px;
+  border: none;
+  background: var(--blue);
+  color: white;
+  font-size: 14px;
+  cursor: pointer;
+  transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+}
+
+.buy-btn:hover {
+  background: #1d4ed8;
+  transform: translateY(-2px);
+  box-shadow: 0 0 18px rgba(59, 130, 246, 0.6);
+}
+
+/* =========================
+   PHARMEASY CTA
+========================= */
+.pharmeasy-wrapper {
+  display: flex;
+  justify-content: center;
+  margin-top: 48px;
+}
+
+.pharmeasy-btn {
+  padding: 12px 28px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #22c55e, #16a34a);
+  color: white;
+  text-decoration: none;
+  font-weight: 600;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.pharmeasy-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 0 22px rgba(34, 197, 94, 0.6);
+}
+/* =========================
+   FIX CHART OVERFLOW
+========================= */
+.chart-card {
+  overflow: hidden; /* ✅ prevent text spilling */
+}
+
+/* Force chart canvas to fit */
+.chart-card canvas {
+  max-width: 100% !important;
+  max-height: 220px !important;
+}
+
+/* Reduce legend size */
+.chart-card legend,
+.chart-card text {
+  font-size: 12px !important;
+}
+
+/* =========================================================
+   ENHANCEMENT LAYER — SAFE ADDITIONS ONLY
+   (Does NOT override or remove existing CSS)
+========================================================= */
+
+/* -------------------------
+   DASHBOARD HERO EMPHASIS
+-------------------------- */
+.dashboard-hero h1::after {
+  content: "";
+  display: block;
+  width: 80px;
+  height: 4px;
+  margin: 14px auto 0;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--blue), #60a5fa);
+  opacity: 0.9;
+}
+
+.dashboard-hero p {
+  letter-spacing: 0.3px;
+}
+
+/* -------------------------
+   PREMIUM CARD MICRO-DEPTH
+-------------------------- */
+.card,
+.med-card,
+.chart-card,
+.buy-card {
+  position: relative;
+}
+
+.card::before,
+.med-card::before,
+.chart-card::before,
+.buy-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(
+    120deg,
+    rgba(255, 255, 255, 0.08),
+    transparent 40%
+  );
+  opacity: 0;
+  transition: opacity 0.25s ease;
+  pointer-events: none;
+}
+
+.card:hover::before,
+.med-card:hover::before,
+.buy-card:hover::before {
+  opacity: 1;
+}
+
+/* -------------------------
+   HEALTH INTELLIGENCE AURA
+   (CSS-only, no animation loop)
+-------------------------- */
+.safe:hover {
+  box-shadow: 0 0 0 1px rgba(34, 197, 94, 0.35),
+    0 0 24px rgba(34, 197, 94, 0.25);
+}
+
+.warning:hover {
+  box-shadow: 0 0 0 1px rgba(250, 204, 21, 0.35),
+    0 0 24px rgba(250, 204, 21, 0.25);
+}
+
+.danger:hover,
+.expired:hover {
+  box-shadow: 0 0 0 1px rgba(239, 68, 68, 0.35), 0 0 26px rgba(239, 68, 68, 0.3);
+}
+
+/* -------------------------
+   CHAT CONTAINER IMPROVEMENT
+   (Container ONLY, charts untouched)
+-------------------------- */
+.chat-container,
+.chat-box,
+.chat-wrapper {
+  padding: 22px !important;
+  min-height: 320px;
+}
+
+/* Better text breathing */
+.chat-container p,
+.chat-box p {
+  line-height: 1.6;
+}
+
+/* -------------------------
+   DASHBOARD CHART CONTAINER
+   (NOT chart size)
+-------------------------- */
+.chart-card {
+  padding: 20px 22px;
+}
+
+.charts-wrapper {
+  padding-bottom: 60px;
+}
+
+/* -------------------------
+   LIGHT MODE GRAPH READABILITY
+-------------------------- */
+:root[data-theme="light"] .chart-card h3 {
+  color: #1e293b;
+}
+
+:root[data-theme="light"] .chart-card text,
+:root[data-theme="light"] .chart-card legend {
+  fill: #334155 !important;
+  color: #334155 !important;
+}
+
+/* -------------------------
+   BUTTON FEEDBACK REFINEMENT
+-------------------------- */
+button:active,
+.nav-btn:active,
+.buy-btn:active {
+  transform: scale(0.97);
+}
+
+/* -------------------------
+   FOCUS ACCESSIBILITY (BONUS)
+-------------------------- */
+button:focus-visible,
+input:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 3px;
+}
+
+/* -------------------------
+   SOFT SECTION SEPARATION
+-------------------------- */
+.dashboard::after,
+.medicine-list::after {
+  content: "";
+  display: block;
+  margin-top: 40px;
+  height: 1px;
+  background: linear-gradient(
+    to right,
+    transparent,
+    rgba(255, 255, 255, 0.12),
+    transparent
+  );
+}
+
+/* -------------------------
+   SCROLL SMOOTHNESS
+-------------------------- */
+html {
+  scroll-behavior: smooth;
+}
+/* =========================================================
+   DASHBOARD FINAL ALIGNMENT FIXES (SAFE OVERRIDES ONLY)
+========================================================= */
+
+/* -----------------------------------------
+   FIX 1: DASHBOARD TOP 3 CARDS FULL ROW
+------------------------------------------ */
+/* Large screens: force single-row, full-width */
+@media (min-width: 1024px) {
+  .dashboard {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* Ensure cards stretch evenly */
+.dashboard .card {
+  width: 100%;
+}
+
+/* -----------------------------------------
+   FIX 2: CHART CONTAINER PADDING (TEXT INSIDE)
+------------------------------------------ */
+/* Slightly increase internal spacing */
+.chart-card {
+  padding: 26px 26px 28px; /* +10px effective breathing space */
+}
+
+/* Ensure nothing escapes the container */
+.chart-card * {
+  box-sizing: border-box;
+}
+
+/* Canvas stays inside */
+.chart-card canvas {
+  display: block;
+  margin: 0 auto;
+}
+
+/* -----------------------------------------
+   FIX 3: LEGEND / RETURN TEXT SAFETY
+------------------------------------------ */
+.chart-card text,
+.chart-card legend {
+  max-width: 100%;
+  word-break: break-word;
+}
+
+/* Light mode clarity (no size change) */
+:root[data-theme="light"] .chart-card text,
+:root[data-theme="light"] .chart-card legend {
+  fill: #334155 !important;
+  color: #334155 !important;
+}
